@@ -1,0 +1,10 @@
+{
+  "name": "pingAplace",
+  "description": "Personal place-memory and location reminder app to remember places and get pinged when you are nearby.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

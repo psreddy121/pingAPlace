@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User profile information",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" }
+      }
+    },
+    "users/places": {
+      "title": "Saved Place",
+      "description": "Places saved by a specific user",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "reason": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "locationName": { "type": "string" },
+        "personToMeet": { "type": "string" },
+        "notes": { "type": "string" },
+        "reminderDistanceMeters": { "type": "number" },
+        "visited": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      }
+    }
+  }
+}
