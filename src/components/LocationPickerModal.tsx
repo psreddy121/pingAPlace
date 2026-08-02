@@ -268,7 +268,7 @@ export const LocationPickerModal: React.FC<LocationPickerModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-md p-0 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-[#0c111d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] sm:max-h-[85vh] flex flex-col border border-white/10 text-white my-0 sm:my-auto">
+      <div className="bg-[#0c111d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden h-[calc(100dvh-64px)] sm:max-h-[85vh] flex flex-col border border-white/10 text-white my-0 sm:my-auto">
         {/* Fixed Header */}
         <div className="flex items-center justify-between p-4 border-b border-white/10 bg-white/5 shrink-0">
           <div className="flex items-center space-x-2">
@@ -290,7 +290,7 @@ export const LocationPickerModal: React.FC<LocationPickerModalProps> = ({
         </div>
 
         {/* Scrollable Body Content */}
-        <div className="flex-1 overflow-y-auto overscroll-contain pb-12 sm:pb-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain pb-32 sm:pb-6">
           {/* Search Bar & GPS Button */}
           <div className="p-3 bg-[#0c111d] border-b border-white/10 space-y-2">
             <form onSubmit={handleSearchLocation} className="flex gap-2">
@@ -347,7 +347,7 @@ export const LocationPickerModal: React.FC<LocationPickerModalProps> = ({
           </div>
 
           {/* Leaflet Map Area */}
-          <div className="relative h-56 sm:h-64 w-full bg-[#121c31]">
+          <div className="relative h-44 sm:h-64 w-full bg-[#121c31]">
             {/* Top Status Badge */}
             <div className="absolute top-3 left-3 z-10 flex items-center space-x-2">
               {isSelected ? (

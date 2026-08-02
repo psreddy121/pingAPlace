@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">pingAplace</string>
+    <string name="title_activity_main">pingAplace</string>
+    <string name="package_name">com.pingaplace.app</string>
+    <string name="custom_url_scheme">com.pingaplace.app</string>
+</resources>
