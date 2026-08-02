@@ -19,50 +19,38 @@ import {
 import { Place } from '../types';
 
 const firebaseConfig = {
-  projectId: "integral-coder-0t8c4",
-  appId: "1:123308122415:web:3df0f0ca477c42041201da",
-  apiKey: "AIzaSyCk61Tgp7HC8PLfUEVRylb25cOFE9lRZvg",
-  authDomain: "integral-coder-0t8c4.firebaseapp.com",
-  firestoreDatabaseId: "ai-studio-pingaplace-a288c490-8665-4207-b2d1-39c21467a06f",
-  storageBucket: "integral-coder-0t8c4.firebasestorage.app",
-  messagingSenderId: "123308122415",
-  measurementId: "",
-  oAuthClientId: "123308122415-47cv8l38qldlqef2pk84qhidcu59bdq4.apps.googleusercontent.com",
-  recaptchaSiteKey: ""
+  apiKey: "AIzaSyC_hXaw5un87bxkK7anGMSrFYSVgOB6GkQ",
+  authDomain: "pingaplace.firebaseapp.com",
+  projectId: "pingaplace",
+  storageBucket: "pingaplace.firebasestorage.app",
+  messagingSenderId: "818383570494",
+  appId: "1:818383570494:web:0631a404145f0ffc37336f",
+  measurementId: "G-S3SHMLN81S"
 };
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 export const auth = getAuth(app);
-export const db = firebaseConfig.firestoreDatabaseId
-  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
-  : getFirestore(app);
 export const googleProvider = new GoogleAuthProvider();
-
+export const db = getFirestore(app);
 export async function signInWithGoogle(): Promise<User | null> {
-  console.log('[Auth] signInWithGoogle called');
   try {
-    console.log('[Auth] signInWithPopup executing...');
     const result = await signInWithPopup(auth, googleProvider);
-    console.log('[Auth] Login success for user:', result.user.email);
     return result.user;
-  } catch (error: any) {
-    console.error('[Auth] Login failure:', error);
+  } catch (error) {
+    console.error('Google sign-in failed:', error);
     throw error;
   }
 }
 
 export async function logoutUser(): Promise<void> {
-  console.log('[Auth] logoutUser called');
   try {
     await firebaseSignOut(auth);
-    console.log('[Auth] Logout success');
   } catch (error) {
-    console.error('[Auth] Logout failure:', error);
+    console.error('Logout failed:', error);
     throw error;
   }
 }
-
 export { onAuthStateChanged };
 export type { User };
 
